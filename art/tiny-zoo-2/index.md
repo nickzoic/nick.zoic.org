@@ -4,7 +4,13 @@ summary: Infinity-Corrected Lenses
 layout: draft
 ---
 
-Off Ebay https://www.ebay.com.au/itm/188537144566
+This is some notes about upgrading Tiny Zoo's optics
+which has proven to be a pretty confusing process.
+
+First step was obtaining a new lens.
+I'm still trying to keep this project relatively cheap, so 
+I grabbed an inexpensive 
+[5x/0.12](https://www.ebay.com.au/itm/188537144566) lens from Ebay.
 
 ```
 Plan
@@ -12,44 +18,32 @@ Plan
 ∞/- f200
 ```
 
-RMS thread?
+It's got an RMS thread so will work with my existing adaptors and stuff
+but uses
+[Infinity Corrected Optics](https://en.wikipedia.org/wiki/Objective_%28optics%29#Mechanical_tube_length)
+which means that rather than forming an image 160 or 180mm away like a normal microscope objective,
+light from a point comes out of the lens in parallel rays, so just as if the point was infinitely far away.
+In a normal microscope, a lens called the "tube lens" (because it's in the tube) then bends that light
+to converge into an image on its way to the eyepiece.
 
-and https://www.ebay.com.au/itm/800039294485
+We're using a camera instead, so there's no tube lens as such, we just have a camera with its focus fixed at
+infinity.
 
-```
-PLAN
-∞/-
-4X/0.10
-```
+We want all the light coming out the back of the objective lens to be captured by the camera lens,
+and we'd like the image formed by the camera lens to take up the whole camera sensor.
 
+The objective focal length can be calculated as the tube lens focal length it's designed for divided by its 
+magification, so in this case 40mm.
 
-RMS thread, suitable for Olympus, working distance 19.37mm
+From that we can calculate the exit pupil diameter as 2 x Objective Focal Length x Objective NA = 9.6mm
+So our camera's lens diameter should be a little more than that.
 
-https://www.ebay.com.au/itm/188537149712
+I'd like to use an IMX577 or similar '1/2.3"' sensor, which is actually about 7.5mm on the diagonal.
+These have a crop factor of about 5.6x so a 35mm lens would be a 200mm equivalent.
 
-```
-LWD
-10x / 0.25
-∞/0 f200
-```
+35mm f/2.4 would be a \
 
-"Numerical Aperture" 0.12 / 0.10
-
-Brand | Standard Tube Lens Focal Length
----|---
-Leica / Nikon | 200
-Olympus | 180
-Zeiss | 165
-
-Objective Focal Length = Standard Tube Lens Focal Length / Magnification
-
-Exit Pupil Diameter = 2 x Objective Focal Length x Objective NA
-
-Tube Lens Focal Length | Magnification | Objective Focal Length | Objective NA | Exit Pupil Diameter
----|---|---|---|---
-200 | 5 | 40 | 0.12 | 9.6
-200 | 10 | 20 | 0.25 | 10.0
-180 | 4 | 45 | 0.10 | 9.0
+[lens](https://www.aliexpress.com/item/1005008649594559.html)
 
 https://www.edmundoptics.com.au/knowledge-center/application-notes/microscopy/using-tube-lenses-with-infinity-corrected-objectives/
 

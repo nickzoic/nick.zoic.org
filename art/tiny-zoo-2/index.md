@@ -20,14 +20,42 @@ Plan
 
 It's got an RMS thread so will work with my existing adaptors and stuff
 but uses
-[Infinity Corrected Optics](https://en.wikipedia.org/wiki/Objective_%28optics%29#Mechanical_tube_length)
-which means that rather than forming an image 160 or 180mm away like a normal microscope objective,
-light from a point comes out of the lens in parallel rays, so just as if the point was infinitely far away.
-In a normal microscope, a lens called the "tube lens" (because it's in the tube) then bends that light
+[Infinity Corrected Optics](https://en.wikipedia.org/wiki/Objective_%28optics%29#Mechanical_tube_length).
+
+I found all the explanations of this very confusing, so this is an attempt to 
+understand it in pictures.
+
+"Infinity Corrected" means that rather than forming an image 160 or
+180mm away like a normal microscope objective, light from a given point
+comes out of the lens in parallel rays, so just as if the point was
+infinitely far away.
+Importantly, the light doesn't *all come out parallel*.
+
+![diagram1](img/diagram1.png)
+*Diagram 1*
+
+Light from different points still comes out in very slightly different
+directions, which is how our camera can separate it all out again to
+form an image.
+In a normal microscope, a lens called the "tube lens"
+(because it's in the tube) then bends that light
 to converge into an image on its way to the eyepiece.
 
-We're using a camera instead, so there's no tube lens as such, we just have a camera with its focus fixed at
-infinity.
+We're using a camera instead, so there's no tube lens as such,
+we just have a camera with a lens focussed at infinity.
+
+![diagram2](img/diagram2.png)
+*Diagram 2*
+
+We'll be using the [same IMX577 as previously](/art/waveshare-imx577-camera-python/)
+the sensor of which has about a 7.6mm diagonal.
+
+A 35mm film camera has a diagonal about 5.7× this, so our "crop factor"
+is 5.7 and the lenses designed 200mm focal length works out to almost
+exactly 35mm.
+
+![diagram3](img/diagram3.png)
+*Diagram 3*
 
 We want all the light coming out the back of the objective lens to be captured by the camera lens,
 and we'd like the image formed by the camera lens to take up the whole camera sensor.

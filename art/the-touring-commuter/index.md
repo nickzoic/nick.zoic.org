@@ -189,7 +189,8 @@ The smallest chainring is an alloy
 [Truvative 24T](https://www.pushys.com.au/truvativ-v1-24t-9-10-speed-triple-inner-aluminium-chainring-black.html)
 (hey it was in stock), the middle a
 [Deore FC-M590 36T](https://www.pushys.com.au/shimano-deore-fc-m590-36t-chainring-black.html)
-and the biggest one is the stock Acera 48T but they all seem to get along.
+(Now *Deore FC-M510 36T* because I couldn't get any stock of the FC-M590)
+and the biggest one is *still* the stock Acera 48T but they all seem to get along.
 
 Oh, and as they've worn out I've changed the bottom bracket and chain
 and pulleys over for Deore ones which are a very slight upgrade for only

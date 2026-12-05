@@ -63,3 +63,9 @@ some new [VRML files](../vrml/) based on simulation over at
 on hardware nodes.
 
 ![Screenshot of 100 nodes](100nodes.png)
+
+UPDATE 2026
+===========
+
+I found this long lost tech report online:
+[Virtual Localization for Routing in Sensor Mesh Networks](MECSE-2-2006.pdf)

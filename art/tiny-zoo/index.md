@@ -287,3 +287,6 @@ I did get as far as setting up a [linode](https://linode.com/) to host this and 
   each camera handler scales and crops the image to an appropriate size for its display.  Screenshots
   could record at full resolution, videos could record in typical 16:9 ratios.
 
+# CONTINUED
+
+For updates on progress see [Tiny Zoo 2](/art/tiny-zoo-2/)

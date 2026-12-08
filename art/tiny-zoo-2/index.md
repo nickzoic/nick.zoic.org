@@ -4,11 +4,15 @@ summary: Jetson Nano & Infinity-Corrected Lenses
 layout: draft
 ---
 
+Some updates to [Tiny Zoo](/art/tiny-zoo/) ...
+
 ## Another cool related project
 
-I'll be talking about Tiny Zoo at [Everything Open 2027](https://2027.everythingopen.au/) 
-and it just so happens that Vik Olliver will be there
-to talk about [RepRapMicron](https://reprap.org/wiki/RepRapMicron)
+I'll be talking about
+[Tiny Zoo at Everything Open 2027](https://2027.everythingopen.au/schedule/presentation/18/)
+and it just so happens that
+[Vik Olliver will be there to talk](https://2027.everythingopen.au/news/keynote-vik-olliver/)
+about [RepRapMicron](https://reprap.org/wiki/RepRapMicron)
 which is all about 3D printing / machining at tiny scales.
 
 ## Jetson Nano
@@ -37,24 +41,33 @@ To get the board up to date we need to build a couple of things too:
 better person I'd set up a package archive or something so no-one else
 has to do it.
 
+More on this later.
+
 ## Optics
 
 Tiny Zoo's original optics were a bit disappointing so I figured it was 
 worth considering an upgrade.  Modern microscopes use 
 [Infinity Corrected Optics](https://en.wikipedia.org/wiki/Objective_%28optics%29#Mechanical_tube_length)
 which are a bit confusing so this is an attempt to
-understand it in pictures.
+understand it by explaining it.
 
-"Infinity Corrected" means that rather than forming an image 160 or
+![new camera](img/new_camera.jpg)
+*the new camera and lens*
+
+The first step was to grab an inexpensive [5x/0.12](https://www.ebay.com.au/itm/188537144566)
+lens from vendor [micrographix on Ebay](https://www.ebay.com.au/str/micrographix).
+
+The new lens is labelled:
+
+* `Plan`: The lens is corrected for curvature, so the image stays in focus to the edge.
+* `5x/0.12`: The magnification and numerical aperture
+* `∞/-`: This lens is an infinity corrected lens, and isn't designed for a glass cover slip
+* `f200`: This lens's field of view matches a 200mm camera lens *on a 35mm camera*.
+
+"Infinity Corrected" means that rather than forming an image 160 -
 180mm away like a normal microscope objective, light from a given point
 comes out of the lens in parallel rays, so just as if the point was
-infinitely far away.
-Importantly, the light from a single point comes out parallel and 
-doesn't *converge* to form an image ...
-
-![diagram1](img/diagram1.png)
-*Diagram 1*
-
+infinitely far away.  This light doesn't *converge* to form an image
 **BUT** light from different points still comes out in very slightly
 different directions, which is how our camera can separate it all out again to
 form an image.
@@ -65,73 +78,75 @@ to converge into an image on its way to the eyepiece.
 We're using a camera instead, so there's no tube lens as such,
 we just have a camera with a lens focused at infinity.
 
-![diagram2](img/diagram2.png)
-*Diagram 2*
+Now, this part is a bit confusing because all sorts of different things are being
+measured in millimeters.  The lens says "f200" on it, which means it is designed for
+use with a camera lens with a [field of view](https://en.wikipedia.org/wiki/Angle_of_view_%28photography%29)
+equivalant to a 35mm camera with a 200mm focal length lens.
+This is quite a long telephoto lens, so quite a narrow field of view.
 
 We'll be using the
 [same IMX577 camera as previously](/art/waveshare-imx577-camera-python/)
-the sensor of which has about a 7.6mm diagonal.
+the sensor of which has about a 7.6mm diagonal.  A 35mm camera has a diagonal
+of about 43.3mm[^1], so we say our lens has a
+["crop factor"](https://en.wikipedia.org/wiki/Crop_factor) of 43.3 / 7.6 = 5.7.
 
-A 35mm film camera has a diagonal about 5.7× this, so our "crop factor"
-is 5.7 and the objective's designed 200mm focal length works out to almost
-exactly 35mm.
+When we're working out fields of view for a lens we multiply its actual
+focal length by the crop factor to get its
+"[35mm equivalent focal length](https://en.wikipedia.org/wiki/35_mm_equivalent_focal_length)".
 
-![diagram3](img/diagram3.png)
-*Diagram 3*
+[^1] 35mm is the width of the film, including sprocket holes, not the size of
+     the image, which is 36mm x 24mm 
 
-We want all the light coming out the back of the objective lens to be captured by the camera lens,
-and we'd like the image formed by the camera lens to take up the whole camera sensor.
+By confusing happenstance, 200 / 5.7 = 35, so to get the same field of view that the
+objective is designed for, we're shopping for a 35mm focal length lens.
 
-The objective focal length can be calculated as the tube lens focal length it's designed for divided by its 
-magification, so in this case 40mm.
+We could probably also get away with a 25mm lens if we don't mind a bit of vignetting,
+or a 50mm lens if we don't mind losing some of the image (and we'd get a slightly
+better magnification overall).  But 35mm lenses are widely available, so let's go with that.
 
-From that we can calculate the exit pupil diameter as 2 x Objective Focal Length x Objective NA = 9.6mm
-So our camera's lens diameter should be a little more than that.
+We also have to consider the "exit pupil", which is the width of the light coming out
+the back of the objective.
+We estimate this directly from measuring the back of the lens, or 
+[calculate](https://www.edmundoptics.com.au/knowledge-center/application-notes/microscopy/using-tube-lenses-with-infinity-corrected-objectives/) it as:
 
-I'd like to use an IMX577 or similar '1/2.3"' sensor, which is actually about 7.5mm on the diagonal.
-These have a crop factor of about 5.6x so a 35mm lens would be a 200mm equivalent.
+`$ P = 2 × F N / M $`
 
-35mm f/2.4 would be a \
+`$P$`: Exit Pupil Diameter
+`$F$`: Tube lens length the objective is designed for (200)
+`$N$`: Objective "Numerical Aperture" (0.12)
+`$M$`: Objective Magnification (5)
 
-[lens](https://www.aliexpress.com/item/1005008649594559.html)
+This works out to 9.6mm, so we need our camera lens diameter to be bigger than this.
+[35mm f/2.4 lens I found](https://www.aliexpress.com/item/1005008649594559.html)
+has an aperture of 35mm/2.4 = 14.6mm, so this isn't a problem.
 
-https://www.edmundoptics.com.au/knowledge-center/application-notes/microscopy/using-tube-lenses-with-infinity-corrected-objectives/
+![35mm lens](img/lens-35mm.png)
+*the 35mm lens I'm using*
 
-https://evidentscientific.com/en/learn/microscope/terms/feature15
+Also the light coming out of the back of the objective from different parts of the
+sample diverges just slightly,
+so we'll need to keep the camera lens close to the objective.  We can work out this
+limit by using the field of view of the objective:
+[about 12.3⁰ for a 200mm equivalent lens](https://en.wikipedia.org/wiki/Angle_of_view_%28photography%29#Common_lens_angles_of_view)
+so our most extreme edges of our light will be diverging at +/- 6.15⁰ and we can 
+calculate that our camera lens needs to be within 23.3mm of the objective to avoid
+vignetting.
 
-Tube lens needs to be bigger than this to prevent the image from hanging out the 
-sides of the lens.
+It's an M12 lens, so to fit it to our CS mount camera we can either buy or print a
+little adaptor plate.  I went this route because I think the next camera I buy for this 
+project will probably be an M12 mount rather than the comparitively enormous CS mount,
+and M12 lenses are easy to set to infinity[^2] focus: just point the camera out the window and
+gently screw the lens in until the distant horizon is in focus.
 
-Sensor is probably 1/2.3" which is actually about 7.5mm on the diagonal.
-A 1/2.3" sensor has a crop factor of about 5.6x so a 35mm lens is a
-200mm equivalent.  I don't really mind if there's a bit of a vignette since
-I can crop in software so 25mm might also be okay.
+CS mount lenses are available with [larger apertures](https://www.ebay.com.au/itm/147257106438) 
+though, so if this distance limitation proves to be a problem there's a potential solution.
+As it is, I printed a mount which attaches the objective and the camera lens to the clamp on 
+Tiny Zoo's axis with a spacing of only about 10mm.  
 
-These lenses have about a 10mm pupil so as long as they are mounted close
-to the objective they should be okay.
-There's also C-mount lenses with much bigger front elements.
+[^2]: What is this, infinity for ants?  Fine, go point it at [Sirius](https://www.britannica.com/place/Sirius-star)
 
-First step was obtaining a new lens.
-I'm still trying to keep this project relatively cheap, so 
-I grabbed an inexpensive 
-[5x/0.12](https://www.ebay.com.au/itm/188537144566) lens from Ebay.
+## Advanced Kinematics
 
-```
-Plan
-5x/0.12
-∞/- f200
-```
-
-It's got an RMS thread so will work with my existing adaptors and stuff
-but uses
-
-
-
-
-
-
-
-
-
-
-Th
+I've made a start on planning a new [polynomial trajectory](/art/smooth-move-taming-trajectories-with-polynomials/)
+controller [on codeberg as "Tiny XYZ"](https://codeberg.org/nickzoic/tiny-xyz) and ordered some parts to build
+it with so stay tuned ...

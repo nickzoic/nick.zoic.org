@@ -1,7 +1,12 @@
 ---
 title: Tiny Zoo (Part 2) 
 summary: Jetson Nano & Infinity-Corrected Lenses
-layout: draft
+layout: article
+date: '2026-12-08'
+tags:
+  - robots
+  - maths
+uses_mathjax: 3
 ---
 
 Some updates to [Tiny Zoo](/art/tiny-zoo/) ...
@@ -51,7 +56,7 @@ worth considering an upgrade.  Modern microscopes use
 which are a bit confusing so this is an attempt to
 understand it by explaining it.
 
-![new camera](img/new_camera.jpg)
+![new camera](img/new-camera.jpg)
 *the new camera and lens*
 
 The first step was to grab an inexpensive [5x/0.12](https://www.ebay.com.au/itm/188537144566)
@@ -94,7 +99,7 @@ When we're working out fields of view for a lens we multiply its actual
 focal length by the crop factor to get its
 "[35mm equivalent focal length](https://en.wikipedia.org/wiki/35_mm_equivalent_focal_length)".
 
-[^1] 35mm is the width of the film, including sprocket holes, not the size of
+[^1]: 35mm is the width of the film, including sprocket holes, not the size of
      the image, which is 36mm x 24mm 
 
 By confusing happenstance, 200 / 5.7 = 35, so to get the same field of view that the
@@ -111,10 +116,10 @@ We estimate this directly from measuring the back of the lens, or
 
 `$ P = 2 × F N / M $`
 
-`$P$`: Exit Pupil Diameter
-`$F$`: Tube lens length the objective is designed for (200)
-`$N$`: Objective "Numerical Aperture" (0.12)
-`$M$`: Objective Magnification (5)
+* `$P$`: Exit Pupil Diameter
+* `$F$`: Tube lens length the objective is designed for (200)
+* `$N$`: Objective "Numerical Aperture" (0.12)
+* `$M$`: Objective Magnification (5)
 
 This works out to 9.6mm, so we need our camera lens diameter to be bigger than this.
 [35mm f/2.4 lens I found](https://www.aliexpress.com/item/1005008649594559.html)
@@ -143,7 +148,7 @@ though, so if this distance limitation proves to be a problem there's a potentia
 As it is, I printed a mount which attaches the objective and the camera lens to the clamp on 
 Tiny Zoo's axis with a spacing of only about 10mm.  
 
-[^2]: What is this, infinity for ants?  Fine, go point it at [Sirius](https://www.britannica.com/place/Sirius-star)
+[^2]: What is this, infinity for ants?  Fine, go point it at [Sirius](https://www.britannica.com/place/Sirius-star) then!
 
 ## Advanced Kinematics
 

@@ -69,6 +69,8 @@ The new lens is labelled:
 * `∞/-`: This lens is an infinity corrected lens, and isn't designed for a glass cover slip
 * `f200`: This lens's field of view matches a 200mm camera lens *on a 35mm camera*.
 
+### Infinity Corrected (and Beyond!)
+
 "Infinity Corrected" means that rather than forming an image 160 -
 180mm away like a normal microscope objective, light from a given point
 comes out of the lens in parallel rays, so just as if the point was
@@ -89,11 +91,15 @@ use with a camera lens with a [field of view](https://en.wikipedia.org/wiki/Angl
 equivalant to a 35mm camera with a 200mm focal length lens.
 This is quite a long telephoto lens, so quite a narrow field of view.
 
+### Camera Lens
+
 We'll be using the
 [same IMX577 camera as previously](/art/waveshare-imx577-camera-python/)
 the sensor of which has about a 7.6mm diagonal.  A 35mm camera has a diagonal
 of about 43.3mm[^1], so we say our lens has a
 ["crop factor"](https://en.wikipedia.org/wiki/Crop_factor) of 43.3 / 7.6 = 5.7.
+
+#### Field of View
 
 When we're working out fields of view for a lens we multiply its actual
 focal length by the crop factor to get its
@@ -108,6 +114,8 @@ objective is designed for, we're shopping for a 35mm focal length lens.
 We could probably also get away with a 25mm lens if we don't mind a bit of vignetting,
 or a 50mm lens if we don't mind losing some of the image (and we'd get a slightly
 better magnification overall).  But 35mm lenses are widely available, so let's go with that.
+
+#### Aperture
 
 We also have to consider the "exit pupil", which is the width of the light coming out
 the back of the objective.
@@ -144,10 +152,19 @@ project will probably be an M12 mount rather than the comparitively enormous CS 
 and M12 lenses are easy to set to infinity[^2] focus: just point the camera out the window and
 gently screw the lens in until the distant horizon is in focus.
 
+### Other lenses
+
 CS mount lenses are available with [larger apertures](https://www.ebay.com.au/itm/147257106438) 
 though, so if this distance limitation proves to be a problem there's a potential solution.
 As it is, I printed a mount which attaches the objective and the camera lens to the clamp on 
 Tiny Zoo's axis with a spacing of only about 10mm.  
+
+The new lens seems quite a bit "sharper", which means we can hopefully zoom further
+into the image.  The depth of field is very shallow.  If I want to increase the 
+overall magnification, I think rather than increase the magnification of the microscope
+objective I'd be better off finding a longer (bigger focal length) 
+camera lens until we reach the optical limit of the objective.  Zooming in to the image,
+basically.
 
 [^2]: What is this, infinity for ants?  Fine, go point it at [Sirius](https://www.britannica.com/place/Sirius-star) then!
 
@@ -155,4 +172,4 @@ Tiny Zoo's axis with a spacing of only about 10mm.
 
 I've made a start on planning a new [polynomial trajectory](/art/smooth-move-taming-trajectories-with-polynomials/)
 controller [on codeberg as "Tiny XYZ"](https://codeberg.org/nickzoic/tiny-xyz) and ordered some parts to build
-it with so stay tuned ...
+it with so stay tuned ... an RPi Pico 2 prototype is under construction.

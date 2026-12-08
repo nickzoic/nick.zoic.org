@@ -122,7 +122,8 @@ We estimate this directly from measuring the back of the lens, or
 * `$M$`: Objective Magnification (5)
 
 This works out to 9.6mm, so we need our camera lens diameter to be bigger than this.
-[35mm f/2.4 lens I found](https://www.aliexpress.com/item/1005008649594559.html)
+
+The [35mm f/2.4 lens I found](https://www.aliexpress.com/item/1005008649594559.html)
 has an aperture of 35mm/2.4 = 14.6mm, so this isn't a problem.
 
 ![35mm lens](img/lens-35mm.png)
@@ -134,8 +135,8 @@ so we'll need to keep the camera lens close to the objective.  We can work out t
 limit by using the field of view of the objective:
 [about 12.3⁰ for a 200mm equivalent lens](https://en.wikipedia.org/wiki/Angle_of_view_%28photography%29#Common_lens_angles_of_view)
 so our most extreme edges of our light will be diverging at +/- 6.15⁰ and we can 
-calculate that our camera lens needs to be within 23.3mm of the objective to avoid
-vignetting.
+calculate that given the exit pupil of the objective and the aperture size of the camara
+lens, they can be at most 23.3mm apart to avoid vignetting.
 
 It's an M12 lens, so to fit it to our CS mount camera we can either buy or print a
 little adaptor plate.  I went this route because I think the next camera I buy for this 

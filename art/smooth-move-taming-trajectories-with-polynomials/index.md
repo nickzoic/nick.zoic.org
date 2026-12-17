@@ -417,7 +417,18 @@ So now we can do a much smaller matrix:
 
 Which looks messy, but remember we know `$ x_0 $`, `$ x_t $`, `$ x'_0 $`,
 `$ x'_t $`, `$ x''_0 $`, `$ x''_t $` so that's the RHS and we can
-cache or pre-calculate `$ M^-1(t) $` for various `$ t $`.
+cache or pre-calculate `$ M^{-1}(t) $` for various `$ t $`.
+
+And once we've got that we can calculate `$ a_N $`
+efficiently and there's our trajectory planned.
+
+`$ \begin{bmatrix} a_5 \\ a_4 \\ a_3 \end{bmatrix} = M^{-1}(t) \begin{bmatrix} x_t - x_0 - x'_0 t - \frac{1}{2} x''_0 t^2 \\ x'_t - x'_0 - x''_0 t \\ x''_t - x''_0 \end{bmatrix} $`
+
+`$ a_2 = \frac{1}{2} x''_0 $`
+
+`$ a_1 = x'_0 $`
+
+`$ a_0 = x_0 $`
 
 This is handy because [inverting 3x3 matrices is easy](https://en.wikipedia.org/wiki/Methods_of_matrix_inversion#Inversion_of_3_%C3%97_3_matrices)
 compared to bigger ones anyway and that makes life a bit easier

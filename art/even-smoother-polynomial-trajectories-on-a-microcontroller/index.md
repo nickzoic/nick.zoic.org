@@ -30,19 +30,12 @@ our six polynomial coefficients:
 There's a lot of zeros and ones in that matrix though:
 can we eliminate some steps?
 
-`$ x_0 = a_0 $`
+From the matrix multiplication, it's easy to see that
+three of the coefficients come from a single input:
 
-`$ x_t = a_5 t^5 + a_4 t^4 + a_3 t^3 + a_2 t^2 + a_1 t + a_0 $`
+`$ x_0 = a_0 ; x'_0 = a_1 ; x''_0 = 2 a_2 $`
 
-`$ x'_0 = a_1 $`
-
-`$ x'_t = 5 a_5 t^4 + 4 a_4 t^3 + 3 a_3 t^2 + 2 a_2 t + a_1 $`
-
-`$ x''_0 = 2 a_2 $`
-
-`$ x''_t = 20 a_5 t^3 + 12 a_4 t^2 + 6 a_3 t + 2 a_2 $`
-
-Becomes three equations to solve:
+Then we can rewrite our problem as three equations to solve:
 
 `$ x_t = a_5 t^5 + a_4 t^4 + a_3 t^3 + \frac{1}{2} x''_0 t^2 + x'_0 t + x_0 $`
 
@@ -50,48 +43,50 @@ Becomes three equations to solve:
 
 `$ x''_t = 20 a_5 t^3 + 12 a_4 t^2 + 6 a_3 t + x''_0 $`
 
-So now we can do a much smaller matrix:
+And solve for a much smaller matrix:
 
 `$ \begin{bmatrix} t^5 & t^4 & t^3 \\ 5 t^4 & 4 t^3 & 3 t^2 \\ 20 t^3 & 12 t^2 & 6 t \end{bmatrix} \begin{bmatrix} a_5 \\ a_4 \\ a_3 \end{bmatrix} = \begin{bmatrix} x_t - x_0 - x'_0 t - \frac{1}{2} x''_0 t^2 \\ x'_t - x'_0 - x''_0 t \\ x''_t - x''_0 \end{bmatrix} $`
 
 Which looks messy, but remember we know `$ x_0 $`, `$ x_t $`, `$ x'_0 $`,
-`$ x'_t $`, `$ x''_0 $`, `$ x''_t $` so that's the RHS and the LHS
-`$ M^{-1}(t) $` only depends on `$ t $`.
+`$ x'_t $`, `$ x''_0 $`, `$ x''_t $` and `$ t $`, so that's the RHS,
+and the LHS only depends on `$ t $`:
 
-And once we've got that we can calculate all our coefficients `$ a $`
+`$ M(t) = \begin{bmatrix}t^5 & t^4 & t^3 \\ 5 t^4 & 4 t^3 & 3 t^2 \\ 20 t^3 & 12 t^2 & 6 t \end{bmatrix} $`
+
+And once we find `$ M^{-1}(t) $`, we can calculate all our coefficients `$ a_n $`
 efficiently and there's our trajectory planned in just a handful of multiplications:
 
 `$ \begin{bmatrix} a_5 \\ a_4 \\ a_3 \end{bmatrix} = M^{-1}(t) \begin{bmatrix} x_t - x_0 - x'_0 t - \frac{1}{2} x''_0 t^2 \\ x'_t - x'_0 - x''_0 t \\ x''_t - x''_0 \end{bmatrix} $`
 
-`$ a_2 = \frac{1}{2} x''_0 $`
+`$ a_2 = \frac{1}{2} x''_0 \quad ; \quad a_1 = x'_0 \quad ; \quad a_0 = x_0 $`
 
-`$ a_1 = x'_0 $`
+This is handy because [inverting 3x3 matrices is easy](https://en.wikipedia.org/wiki/Methods_of_matrix_inversion#Inversion_of_3_%C3%97_3_matrices):
+there's an algebraic solution.
 
-`$ a_0 = x_0 $`
-
-This is handy because [inverting 3x3 matrices is easy](https://en.wikipedia.org/wiki/Methods_of_matrix_inversion#Inversion_of_3_%C3%97_3_matrices)
-compared to bigger ones anyway and that makes life a bit easier
-on a tiny microcontroller.
+`$ \begin{bmatrix} a & b & c \\ d & e & f \\ g & h & i \end{bmatrix}^{-1} = \frac{1}{a(ei-fh) + b(fg-di) + c(dh-eg)} \begin{bmatrix}
+    ei - fh                 & ch - bi               & bf - ce \\
+    fg - di                 & ai - cg               & cd - af \\
+    dh - eg                 & bg - ah
+\end{bmatrix}
 
 ## Further
 
-But we can go further!  Our matrix `$ M(t) $` is all 
+But we can go further!  Our matrix `$ M(t) $` is all polynomial terms, and
+we have an algebraic expression for `$ M^{-1}(t) $` so let's expand:
 
 `$ det(\begin{bmatrix} a & b & c \\ d & e & f \\ g & h & i \end{bmatrix} = a(ei-fh) + b(fg-di) + c(dh-eg) $`
 
-`$ det(\begin{bmatrix} t^5 & t^4 & t^3 \\ 5 t^4 & 4 t^3 & 3 t^2 \\ 20 t^3 & 12 t^2 & 6 t \end{bmatrix}) = t^5(4t^3 6t - 3t^2 12t^2) + t^4(3t^2 20t^3 - 5t^4 6t) + t^3(5t^4 12t^2 - 4t^3 20t^3) $`
-`$ = t^5(24t^4 - 36t^4) + t^4(60t^5 - 30t^5) + t^3(60t^6 - 80t^6) $`
-`$ = -12 t^9 + 30t^9 - 20t^9 = -2t^9 $`
+`$ \begin{align}det(\begin{bmatrix} t^5 & t^4 & t^3 \\ 5 t^4 & 4 t^3 & 3 t^2 \\ 20 t^3 & 12 t^2 & 6 t \end{bmatrix}) &= t^5(4t^3 6t - 3t^2 12t^2) + t^4(3t^2 20t^3 - 5t^4 6t) + t^3(5t^4 12t^2 - 4t^3 20t^3) \\ &= t^5(24t^4 - 36t^4) + t^4(60t^5 - 30t^5) + t^3(60t^6 - 80t^6) \\ &= -12 t^9 + 30t^9 - 20t^9 = -2t^9 \end{align} $`
 
-`$ \begin{bmatrix}
+`$ M^{-1}(t) = \frac{1}{det(M)} \begin{bmatrix}
     ei - fh                 & ch - bi               & bf - ce \\
     fg - di                 & ai - cg               & cd - af \\
     dh - eg                 & bg - ah               & ae - bd
-\end{bmatrix} = \begin(bmatrix}
+\end{bmatrix} = \frac{1}{det(M)} \begin(bmatrix}
     4t^3 6t - 3t^2 12t^2    & t^3 12t^2 - t^4 6t    & t^4 3t^2 - t^3 4t^3 \\
     3t^2 20t^3 - 5t^4 6t    & t^5 6t - t^3 20t^3    & t^3 5t^4 - t^5 3t^2 \\
     5t^4 12t^2 - 4t^3 20t^3 & t^4 20t^3 - t^5 12t^2 & t^5 4t^3 - t^4 5t^4
-\end{bmatrix} = \begin{bmatrix}
+\end{bmatrix} = \frac{-1}{2t^9} \begin{bmatrix}
     -12t^4                  & 6t^5                  & -t^6 \\
     30t^5                   & -24t^6                & 2t^7 \\
     -20t^6                  & 8t^7                  & 3t^8

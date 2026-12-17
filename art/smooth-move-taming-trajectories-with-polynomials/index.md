@@ -419,8 +419,8 @@ Which looks messy, but remember we know `$ x_0 $`, `$ x_t $`, `$ x'_0 $`,
 `$ x'_t $`, `$ x''_0 $`, `$ x''_t $` so that's the RHS and we can
 cache or pre-calculate `$ M^{-1}(t) $` for various `$ t $`.
 
-And once we've got that we can calculate `$ a_N $`
-efficiently and there's our trajectory planned.
+And once we've got that we can calculate all our coefficients `$ a $`
+efficiently and there's our trajectory planned in just a handful of multiplications:
 
 `$ \begin{bmatrix} a_5 \\ a_4 \\ a_3 \end{bmatrix} = M^{-1}(t) \begin{bmatrix} x_t - x_0 - x'_0 t - \frac{1}{2} x''_0 t^2 \\ x'_t - x'_0 - x''_0 t \\ x''_t - x''_0 \end{bmatrix} $`
 

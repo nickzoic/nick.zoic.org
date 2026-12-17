@@ -68,7 +68,7 @@ there's an algebraic solution.
 `$ \begin{bmatrix} a & b & c \\ d & e & f \\ g & h & i \end{bmatrix}^{-1} = \frac{1}{det(\begin{bmatrix} a & b & c \\ d & e & f \\ g & h & i \end{bmatrix}} \begin{bmatrix}
     ei - fh                 & ch - bi               & bf - ce \\
     fg - di                 & ai - cg               & cd - af \\
-    dh - eg                 & bg - ah
+    dh - eg                 & bg - ah               & ae - bd
 \end{bmatrix} $`
 
 ## Further
@@ -93,5 +93,5 @@ Okay that went surprisingly well, let's try the rest:
     -12t^4                  & 6t^5                  & -t^6 \\
     30t^5                   & -24t^6                & 2t^7 \\
     -20t^6                  & 8t^7                  & 3t^8
-\end{bmatrix} $`
+\end{bmatrix}\end{align} $`
 

@@ -411,11 +411,13 @@ Becomes three equations to solve:
 
 `$ x''_t = 20 a_5 t^3 + 12 a_4 t^2 + 6 a_3 t + x''_0 $`
 
-Which looks messy, but remember we know `$ x_0 $`, `$ x_t $`, `$ x'_0 $`,
-`$ x'_t $`, `$ x''_0 $`, `$ x''_t $`, and uh `$ t $`.
 So now we can do a much smaller matrix:
 
-`$ \begin{bmatrix} t^5 & t^4 & t^3 \\ 5 t^4 & 4 t^3 & 3 t^2 \\ 20 t^3 & 12 t^2 & 6 t \end{bmatrix} \begin{bmatrix} a_5 \\ a_4 \\ a_3 \end{bmatrix} = \begin{bmatrix} x_t - x_0 - x'_0 t - \frac{1}{2} x''_0 \\ x'_t - x'_0 - x''_0 \\ x''_t - x''_0 \end{bmatrix} $`
+`$ \begin{bmatrix} t^5 & t^4 & t^3 \\ 5 t^4 & 4 t^3 & 3 t^2 \\ 20 t^3 & 12 t^2 & 6 t \end{bmatrix} \begin{bmatrix} a_5 \\ a_4 \\ a_3 \end{bmatrix} = \begin{bmatrix} x_t - x_0 - x'_0 t - \frac{1}{2} x''_0 t^2 \\ x'_t - x'_0 - x''_0 t \\ x''_t - x''_0 \end{bmatrix} $`
+
+Which looks messy, but remember we know `$ x_0 $`, `$ x_t $`, `$ x'_0 $`,
+`$ x'_t $`, `$ x''_0 $`, `$ x''_t $` so that's the RHS and we can
+cache or pre-calculate `$ M^-1(t) $` for various `$ t $`.
 
 This is handy because [inverting 3x3 matrices is easy](https://en.wikipedia.org/wiki/Methods_of_matrix_inversion#Inversion_of_3_%C3%97_3_matrices)
 compared to bigger ones anyway and that makes life a bit easier

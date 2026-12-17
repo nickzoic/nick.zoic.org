@@ -63,7 +63,9 @@ efficiently and there's our trajectory planned in just a handful of multiplicati
 This is handy because [inverting 3x3 matrices is easy](https://en.wikipedia.org/wiki/Methods_of_matrix_inversion#Inversion_of_3_%C3%97_3_matrices):
 there's an algebraic solution.
 
-`$ \begin{bmatrix} a & b & c \\ d & e & f \\ g & h & i \end{bmatrix}^{-1} = \frac{1}{a(ei-fh) + b(fg-di) + c(dh-eg)} \begin{bmatrix}
+`$ det(\begin{bmatrix} a & b & c \\ d & e & f \\ g & h & i \end{bmatrix}) = a(ei-fh) + b(fg-di) + c(dh-eg) $`
+
+`$ \begin{bmatrix} a & b & c \\ d & e & f \\ g & h & i \end{bmatrix}^{-1} = \frac{1}{det(\begin{bmatrix} a & b & c \\ d & e & f \\ g & h & i \end{bmatrix}} \begin{bmatrix}
     ei - fh                 & ch - bi               & bf - ce \\
     fg - di                 & ai - cg               & cd - af \\
     dh - eg                 & bg - ah
@@ -73,23 +75,21 @@ there's an algebraic solution.
 
 But we can go further!  Our matrix `$ M(t) $` is all polynomial terms, and
 we have an algebraic expression for `$ M^{-1}(t) $` so let's expand, starting
-with the determinant (that fractional bit).
+with the determinant:
 
-`$ det(\begin{bmatrix} a & b & c \\ d & e & f \\ g & h & i \end{bmatrix} = a(ei-fh) + b(fg-di) + c(dh-eg) $`
-
-`$ \begin{align}det(\begin{bmatrix} t^5 & t^4 & t^3 \\ 5 t^4 & 4 t^3 & 3 t^2 \\ 20 t^3 & 12 t^2 & 6 t \end{bmatrix}) &= t^5(4t^3 6t - 3t^2 12t^2) + t^4(3t^2 20t^3 - 5t^4 6t) + t^3(5t^4 12t^2 - 4t^3 20t^3) \\ &= t^5(24t^4 - 36t^4) + t^4(60t^5 - 30t^5) + t^3(60t^6 - 80t^6) \\ &= -12 t^9 + 30t^9 - 20t^9 = -2t^9 \end{align} $`
+`$ \begin{align}det(\begin{bmatrix} t^5 & t^4 & t^3 \\ 5 t^4 & 4 t^3 & 3 t^2 \\ 20 t^3 & 12 t^2 & 6 t \end{bmatrix}) &= t^5(4t^3 6t - 3t^2 12t^2) + t^4(3t^2 20t^3 - 5t^4 6t) + t^3(5t^4 12t^2 - 4t^3 20t^3) \\ &= t^5(24t^4 - 36t^4) + t^4(60t^5 - 30t^5) + t^3(60t^6 - 80t^6) \\ &= -12 t^9 + 30t^9 - 20t^9 \\ &= -2t^9 \end{align} $`
 
 Okay that went surprisingly well, let's try the rest:
 
-`$ M^{-1}(t) = \frac{1}{det(M)} \begin{bmatrix}
+`$ \begin{align}M^{-1}(t) &= \frac{1}{det(M)} \begin{bmatrix}
     ei - fh                 & ch - bi               & bf - ce \\
     fg - di                 & ai - cg               & cd - af \\
     dh - eg                 & bg - ah               & ae - bd
-\end{bmatrix} = \frac{1}{det(M)} \begin(bmatrix}
+\end{bmatrix} \\ &= \frac{1}{det(M)} \begin(bmatrix}
     4t^3 6t - 3t^2 12t^2    & t^3 12t^2 - t^4 6t    & t^4 3t^2 - t^3 4t^3 \\
     3t^2 20t^3 - 5t^4 6t    & t^5 6t - t^3 20t^3    & t^3 5t^4 - t^5 3t^2 \\
     5t^4 12t^2 - 4t^3 20t^3 & t^4 20t^3 - t^5 12t^2 & t^5 4t^3 - t^4 5t^4
-\end{bmatrix} = \frac{-1}{2t^9} \begin{bmatrix}
+\end{bmatrix} \\ &= \frac{-1}{2t^9} \begin{bmatrix}
     -12t^4                  & 6t^5                  & -t^6 \\
     30t^5                   & -24t^6                & 2t^7 \\
     -20t^6                  & 8t^7                  & 3t^8

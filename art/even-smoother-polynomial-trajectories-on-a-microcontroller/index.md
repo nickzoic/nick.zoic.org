@@ -67,7 +67,7 @@ there's an algebraic solution.
     ei - fh                 & ch - bi               & bf - ce \\
     fg - di                 & ai - cg               & cd - af \\
     dh - eg                 & bg - ah
-\end{bmatrix}
+\end{bmatrix} $`
 
 ## Further
 

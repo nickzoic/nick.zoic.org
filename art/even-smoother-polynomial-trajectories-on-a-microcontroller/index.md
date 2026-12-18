@@ -85,7 +85,7 @@ Okay that went surprisingly well, let's try the rest:
     ei - fh                 & ch - bi               & bf - ce \\
     fg - di                 & ai - cg               & cd - af \\
     dh - eg                 & bg - ah               & ae - bd
-\end{bmatrix} \\ &= \frac{1}{det(M)} \begin(bmatrix}
+\end{bmatrix} \\ &= \frac{1}{det(M)} \begin{bmatrix}
     4t^3 6t - 3t^2 12t^2    & t^3 12t^2 - t^4 6t    & t^4 3t^2 - t^3 4t^3 \\
     3t^2 20t^3 - 5t^4 6t    & t^5 6t - t^3 20t^3    & t^3 5t^4 - t^5 3t^2 \\
     5t^4 12t^2 - 4t^3 20t^3 & t^4 20t^3 - t^5 12t^2 & t^5 4t^3 - t^4 5t^4

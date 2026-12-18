@@ -1,11 +1,9 @@
 ---
 title: "Even Smoother: Polynomial Trajectories on a Microcontroller"
-layout: draft
+layout: article
 uses_mathjax: 3
 tags:
   - robots
-  - 3dprint
-  - python
   - maths
 date: '2026-12-18'
 ---
@@ -43,17 +41,20 @@ Then we can rewrite our problem as three equations to solve:
 
 `$ x''_t = 20 a_5 t^3 + 12 a_4 t^2 + 6 a_3 t + x''_0 $`
 
-And solve for a much smaller matrix:
+## Inverting 3x3 Matrices
+
+So now we've got three equations and three unknowns left,
+so we can solve for a much smaller matrix:
 
 `$ \begin{bmatrix} t^5 & t^4 & t^3 \\ 5 t^4 & 4 t^3 & 3 t^2 \\ 20 t^3 & 12 t^2 & 6 t \end{bmatrix} \begin{bmatrix} a_5 \\ a_4 \\ a_3 \end{bmatrix} = \begin{bmatrix} x_t - x_0 - x'_0 t - \frac{1}{2} x''_0 t^2 \\ x'_t - x'_0 - x''_0 t \\ x''_t - x''_0 \end{bmatrix} $`
 
 Which looks messy, but remember we know `$ x_0 $`, `$ x_t $`, `$ x'_0 $`,
-`$ x'_t $`, `$ x''_0 $`, `$ x''_t $` and `$ t $`, so that's the RHS,
-and the LHS only depends on `$ t $`:
+`$ x'_t $`, `$ x''_0 $`, `$ x''_t $` and `$ t $`, so everything
+on the right hand side, and the 3x3 matrix only depends on `$ t $`:
 
 `$ M(t) = \begin{bmatrix}t^5 & t^4 & t^3 \\ 5 t^4 & 4 t^3 & 3 t^2 \\ 20 t^3 & 12 t^2 & 6 t \end{bmatrix} $`
 
-And once we find `$ M^{-1}(t) $`, we can calculate all our coefficients `$ a_n $`
+Once we find `$ M^{-1}(t) $`, we can calculate all our coefficients `$ a_n $`
 efficiently and there's our trajectory planned in just a handful of multiplications:
 
 `$ \begin{bmatrix} a_5 \\ a_4 \\ a_3 \end{bmatrix} = M^{-1}(t) \begin{bmatrix} x_t - x_0 - x'_0 t - \frac{1}{2} x''_0 t^2 \\ x'_t - x'_0 - x''_0 t \\ x''_t - x''_0 \end{bmatrix} $`
@@ -61,7 +62,10 @@ efficiently and there's our trajectory planned in just a handful of multiplicati
 `$ a_2 = \frac{1}{2} x''_0 \quad ; \quad a_1 = x'_0 \quad ; \quad a_0 = x_0 $`
 
 This is handy because [inverting 3x3 matrices is easy](https://en.wikipedia.org/wiki/Methods_of_matrix_inversion#Inversion_of_3_%C3%97_3_matrices):
-there's an algebraic solution.
+there's an algebraic solution, so we could just write a 
+function `invert_3x3_matrix` and be done with it.
+
+First we need to find the determinant:
 
 `$ det(\begin{bmatrix} a & b & c \\ d & e & f \\ g & h & i \end{bmatrix}) = a(ei-fh) + b(fg-di) + c(dh-eg) $`
 
@@ -71,7 +75,7 @@ there's an algebraic solution.
     dh - eg                 & bg - ah               & ae - bd
 \end{bmatrix} $`
 
-## Further
+## Further!
 
 But we can go further!  Our matrix `$ M(t) $` is all polynomial terms, and
 we have an algebraic expression for `$ M^{-1}(t) $` so let's expand, starting
@@ -79,7 +83,7 @@ with the determinant:
 
 `$ \begin{align}det(\begin{bmatrix} t^5 & t^4 & t^3 \\ 5 t^4 & 4 t^3 & 3 t^2 \\ 20 t^3 & 12 t^2 & 6 t \end{bmatrix}) &= t^5(4t^3 6t - 3t^2 12t^2) + t^4(3t^2 20t^3 - 5t^4 6t) + t^3(5t^4 12t^2 - 4t^3 20t^3) \\ &= t^5(24t^4 - 36t^4) + t^4(60t^5 - 30t^5) + t^3(60t^6 - 80t^6) \\ &= -12 t^9 + 30t^9 - 20t^9 \\ &= -2t^9 \end{align} $`
 
-Okay that went surprisingly well, let's try the rest:
+Okay that went surprisingly well, let's try the rest of the inversion:
 
 `$ \begin{align}M^{-1}(t) &= \frac{1}{det(M)} \begin{bmatrix}
     ei - fh                 & ch - bi               & bf - ce \\
@@ -99,4 +103,20 @@ Okay that went surprisingly well, let's try the rest:
     \frac{10}{t^3} & \frac{-4}{t^2} & \frac{1}{2t}
 \end{bmatrix}\end{align} $`
 
+Neat!
+So now we've got an easy way to calculate allour coefficients directly:
 
+`$ \begin{bmatrix} a_5 \\ a_4 \\ a_3 \end{bmatrix} = \begin{bmatrix}
+    \frac{6}{t^5}   & \frac{-3}{t^4} & \frac{1}{2t^3} \\
+    \frac{-15}{t^4} & \frac{7}{t^3}  & \frac{-1}{t^2} \\
+    \frac{10}{t^3}  & \frac{-4}{t^2} & \frac{1}{2t}
+\end{bmatrix} \begin{bmatrix}
+    x_t - x_0 - x'_0 t - \frac{1}{2} x''_0 t^2 \\
+    x'_t - x'_0 - x''_0 t \\
+    x''_t - x''_0 \end{bmatrix} $`
+
+`$ a_2 = \frac{1}{2} x''_0 \quad ; \quad a_1 = x'_0 \quad ; \quad a_0 = x_0 $`
+
+... this could then be further expanded out to get individual
+equations for `$ a_N $`, but this'll do for now, it's time to go
+implement this in [Tiny XYZ](https://codeberg.org/nickzoic/tiny-xyz/)!

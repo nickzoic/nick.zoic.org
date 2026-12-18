@@ -65,7 +65,7 @@ there's an algebraic solution.
 
 `$ det(\begin{bmatrix} a & b & c \\ d & e & f \\ g & h & i \end{bmatrix}) = a(ei-fh) + b(fg-di) + c(dh-eg) $`
 
-`$ \begin{bmatrix} a & b & c \\ d & e & f \\ g & h & i \end{bmatrix}^{-1} = \frac{1}{det(\begin{bmatrix} a & b & c \\ d & e & f \\ g & h & i \end{bmatrix}} \begin{bmatrix}
+`$ \begin{bmatrix} a & b & c \\ d & e & f \\ g & h & i \end{bmatrix}^{-1} = \frac{1}{det(\bigl[\begin{smallmatrix} a & b & c \\ d & e & f \\ g & h & i \end{smallmatrix}\bigr]} \begin{bmatrix}
     ei - fh                 & ch - bi               & bf - ce \\
     fg - di                 & ai - cg               & cd - af \\
     dh - eg                 & bg - ah               & ae - bd

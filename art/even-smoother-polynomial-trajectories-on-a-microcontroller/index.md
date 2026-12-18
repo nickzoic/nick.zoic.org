@@ -94,7 +94,9 @@ Okay that went surprisingly well, let's try the rest:
     30t^5                   & -14t^6                & 2t^7 \\
     -20t^6                  & 8t^7                  & -t^8
 \end{bmatrix} \\ &= \begin{bmatrix}
-    6t^{-5} & -3t^{-4} & \frac{t^{-3}}{2} \\ -15t^{-4} & 7t^{-3} & -t^{-2} \\ 10t^{-3} & -4t^{-2} & \frac{t^{-1}}{2}
+    \frac{6}{t^5} & \frac{-3}{t^4} & \frac{1}{2t^3} \\
+    \frac{-15}{t^4} & \frac{7}{t^3} & \frac{-1}{t^2} \\
+    \frac{10}{t^3} & \frac{-4}{t^2} & \frac{1}{2t}
 \end{bmatrix}\end{align} $`
 
 

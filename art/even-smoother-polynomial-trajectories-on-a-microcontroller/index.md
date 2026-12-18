@@ -85,13 +85,16 @@ Okay that went surprisingly well, let's try the rest:
     ei - fh                 & ch - bi               & bf - ce \\
     fg - di                 & ai - cg               & cd - af \\
     dh - eg                 & bg - ah               & ae - bd
-\end{bmatrix} \\ &= \frac{1}{det(M)} \begin{bmatrix}
+\end{bmatrix} \\ &= \frac{-1}{2t^9} \begin{bmatrix}
     4t^3 6t - 3t^2 12t^2    & t^3 12t^2 - t^4 6t    & t^4 3t^2 - t^3 4t^3 \\
     3t^2 20t^3 - 5t^4 6t    & t^5 6t - t^3 20t^3    & t^3 5t^4 - t^5 3t^2 \\
     5t^4 12t^2 - 4t^3 20t^3 & t^4 20t^3 - t^5 12t^2 & t^5 4t^3 - t^4 5t^4
 \end{bmatrix} \\ &= \frac{-1}{2t^9} \begin{bmatrix}
     -12t^4                  & 6t^5                  & -t^6 \\
-    30t^5                   & -24t^6                & 2t^7 \\
-    -20t^6                  & 8t^7                  & 3t^8
+    30t^5                   & -14t^6                & 2t^7 \\
+    -20t^6                  & 8t^7                  & -t^8
+\end{bmatrix} \\ &= \begin{bmatrix}
+    6t^{-5} & -3t^{-4} & \frac{t^{-3}}{2} \\ -15t^{-4} & 7t^{-3} & -t^{-2} \\ 10t^{-3} & -4t^{-2} & \frac{t^{-1}}{2}
 \end{bmatrix}\end{align} $`
+
 

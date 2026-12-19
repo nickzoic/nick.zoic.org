@@ -15,31 +15,26 @@ This article follows on from
 in which we set up six equations and used some matrix math to find
 our six polynomial coefficients:
 
-`$ x_t = a_5 t^5 + a_4 t^4 + a_3 t^3 + a_2 t^2 + a_1 t + a_0 $`
-
-`$ x'_t = 5 a_5 t^4 + 4 a_4 t^3 + 3 a_3 t^2 + 2 a_2 t + a_1 $`
-
-`$ x''_t = 20 a_5 t^3 + 12 a_4 t^2 + 6 a_3 t + 2 a_2 $`
-
 `$ \begin{bmatrix}0 & 0 & 0 & 0 & 0 & 1 \\ t^5 & t^4 & t^3 & t^2 & t & 1 \\ 0 & 0 & 0 & 0 & 1 & 0 \\ 5 t^4 & 4 t^3 & 3 t^2 & 2 t & 1 & 0 \\ 0 & 0 & 0 & 2 & 0 & 0 \\ 20 t^3 & 12 t^2 & 6 t & 2 & 0 & 0 \end{bmatrix} \begin{bmatrix} a_5 \\ a_4 \\ a_3 \\ a_2 \\ a_1 \\ a_0 \end{bmatrix} = \begin{bmatrix} x_0 \\ x_t \\ x'_0 \\ x'_t \\ x''_0 \\ x''_t \end{bmatrix} $`
 
 ## Simplifying the problem
 
 There's a lot of zeros and ones in that matrix though:
-can we eliminate some steps?
+can we simplify the matrix and eliminate some steps?
 
-From the matrix multiplication, it's easy to see that
-three of the coefficients come from a single input:
+From the 1st, 3rd and 5th matrix rows
+it's easy to see that three of the coefficients come from a single input:
 
 `$ x_0 = a_0 \quad ; \quad x'_0 = a_1 \quad ; \quad x''_0 = 2 a_2 $`
 
 Then we can rewrite our problem as three equations to solve:
 
-`$ x_t = a_5 t^5 + a_4 t^4 + a_3 t^3 + \frac{1}{2} x''_0 t^2 + x'_0 t + x_0 $`
-
-`$ x'_t = 5 a_5 t^4 + 4 a_4 t^3 + 3 a_3 t^2 + x''_0 t + x'_0 $`
-
-`$ x''_t = 20 a_5 t^3 + 12 a_4 t^2 + 6 a_3 t + x''_0 $`
+`$ \begin{align}x_t &= a_5 t^5 &+ a_4 t^4 &+ a_3 t^3 &+ a_2 t^2 &+ a_1 t &+ a_0 \\
+&= a_5 t^5 &+ a_4 t^4 &+ a_3 t^3 &+ \frac{1}{2} x''_0 t^2 &+ x'_0 t &+ x_0 \\[0.5ex]
+x'_t &= 5 a_5 t^4 &+ 4 a_4 t^3 &+ 3 a_3 t^2 &+ 2 a_2 t &+ a_1 \\
+&= 5 a_5 t^4 &+ 4 a_4 t^3 &+ 3 a_3 t^2 &+ x''_0 t &+ x'_0 \\[0.5ex]
+x''_t &= 20 a_5 t^3 &+ 12 a_4 t^2 &+ 6 a_3 t &+ 2 a_2 \\
+&= 20 a_5 t^3 &+ 12 a_4 t^2 &+ 6 a_3 t &+ x''_0 \end{align} $`
 
 ## Inverting 3x3 Matrices
 

@@ -15,7 +15,7 @@ This article follows on from
 in which we set up six equations and used some matrix math to find
 our six polynomial coefficients:
 
-`$ \begin{bmatrix}0 & 0 & 0 & 0 & 0 & 1 \\ t^5 & t^4 & t^3 & t^2 & t & 1 \\ 0 & 0 & 0 & 0 & 1 & 0 \\ 5 t^4 & 4 t^3 & 3 t^2 & 2 t & 1 & 0 \\ 0 & 0 & 0 & 2 & 0 & 0 \\ 20 t^3 & 12 t^2 & 6 t & 2 & 0 & 0 \end{bmatrix} \begin{bmatrix} a_5 \\ a_4 \\ a_3 \\ a_2 \\ a_1 \\ a_0 \end{bmatrix} = \begin{bmatrix} x_0 \\ x_t \\ x'_0 \\ x'_t \\ x''_0 \\ x''_t \end{bmatrix} $`
+`$ \begin{bmatrix}0 & 0 & 0 & 0 & 0 & 1 \\ t^5 & t^4 & t^3 & t^2 & t & 1 \\ 0 & 0 & 0 & 0 & 1 & 0 \\ 5 t^4 & 4 t^3 & 3 t^2 & 2 t & 1 & 0 \\ 0 & 0 & 0 & 2 & 0 & 0 \\ 20 t^3 & 12 t^2 & 6 t & 2 & 0 & 0 \end{bmatrix} \begin{bmatrix} a_5 \\ a_4 \\ a_3 \\ a_2 \\ a_1 \\ a_0 \end{bmatrix} = \begin{bmatrix} x_0 \\ x_T \\ x'_0 \\ x'_T \\ x''_0 \\ x''_T \end{bmatrix} $`
 
 ## Simplifying the problem
 
@@ -66,6 +66,10 @@ First we need to find the determinant:
 
 `$ det(\begin{bmatrix} a & b & c \\ d & e & f \\ g & h & i \end{bmatrix}) = a(ei-fh) + b(fg-di) + c(dh-eg) $`
 
+If the determinant is zero, it indicates that we can't invert `$ M $`.
+If it isn't, we can calculate the inverse matrix `$ M^{-1} $` with
+some simple algebra:
+
 `$ \begin{bmatrix} a & b & c \\ d & e & f \\ g & h & i \end{bmatrix}^{-1} = \frac{1}{det(\Biggl[\begin{smallmatrix} a & b & c \\ d & e & f \\ g & h & i \end{smallmatrix}\Biggr])} \begin{bmatrix}
     ei - fh                 & ch - bi               & bf - ce \\
     fg - di                 & ai - cg               & cd - af \\
@@ -74,13 +78,18 @@ First we need to find the determinant:
 
 ## Further!
 
-But we can go further!  Our matrix `$ M(t) $` is all polynomial terms, and
-we have an algebraic expression for `$ M^{-1}(t) $` so let's expand, starting
-with the determinant:
+But we can go further!  Our matrix `$ M(t) $` is all polynomial terms of `$ t $`, and
+we have an algebraic expression for `$ M^{-1}(t) $` so let's expand the
+expressions and collect like terms, starting with the determinant:
 
 `$ \begin{align}det(\begin{bmatrix} t^5 & t^4 & t^3 \\ 5 t^4 & 4 t^3 & 3 t^2 \\ 20 t^3 & 12 t^2 & 6 t \end{bmatrix}) &= t^5(4t^3 6t - 3t^2 12t^2) + t^4(3t^2 20t^3 - 5t^4 6t) + t^3(5t^4 12t^2 - 4t^3 20t^3) \\ &= t^5(24t^4 - 36t^4) + t^4(60t^5 - 30t^5) + t^3(60t^6 - 80t^6) \\ &= -12 t^9 + 30t^9 - 20t^9 \\ &= -2t^9 \end{align} $`
 
-Okay that went surprisingly well, let's try the rest of the inversion:
+Okay that went surprisingly well.
+The only way the determinant is zero is if `$ t = 0 $`, which makes sense:
+there's no trajectory which will get you to a new state in zero time,
+and for any other length of time we'll be able to work out a trajectory.
+
+Let's try the rest of the inversion:
 
 `$ \begin{align}M^{-1}(t) &= \frac{1}{det(M)} \begin{bmatrix}
     ei - fh                 & ch - bi               & bf - ce \\
@@ -101,7 +110,7 @@ Okay that went surprisingly well, let's try the rest of the inversion:
 \end{bmatrix}\end{align} $`
 
 Neat!
-So now we've got an easy way to calculate allour coefficients directly:
+So now we've got an easy way to calculate all our coefficients directly:
 
 `$ \begin{bmatrix} a_5 \\ a_4 \\ a_3 \end{bmatrix} = \begin{bmatrix}
     \frac{6}{t^5}   & \frac{-3}{t^4} & \frac{1}{2t^3} \\
@@ -125,9 +134,9 @@ implement this in [Tiny XYZ](https://codeberg.org/nickzoic/tiny-xyz/)!
     and `$ a'''_n $` ... and since these will be
     [quartic](https://en.wikipedia.org/wiki/Quartic_equation)
     (or less) we can find the roots algebraically as well and
-    therefore equations for the extrema of `$ x(t) $`, `$ x'(t) $`
-    and `$ x''(t) $`, and maybe turn it all inside out to find a
-    suitable `$ T $` algebraically rather than iteratively
+    therefore equations for the extrema of `$ x $`, `$ x' $`
+    and `$ x'' $`, and maybe turn it all inside out to find a
+    suitable `$ t $` algebraically rather than iteratively
     (although, frankly, it's pretty quick already).
 
 * Trajectories which can't be fit into the constraints will not

@@ -117,6 +117,36 @@ So now we've got an easy way to calculate allour coefficients directly:
 
 `$ a_2 = \frac{1}{2} x''_0 \quad ; \quad a_1 = x'_0 \quad ; \quad a_0 = x_0 $`
 
-... this could then be further expanded out to get individual
-equations for `$ a_N $`, but this'll do for now, it's time to go
+This could then be further expanded out to get individual
+equations for `$ a_n $`, but this'll do for now, it's time to go
 implement this in [Tiny XYZ](https://codeberg.org/nickzoic/tiny-xyz/)!
+
+## Further work
+
+Once we've got equations for each of the coefficients `$ a_n $`
+we can also work out equations for derivatives `$ a'_n $`, `$ a''_n $`
+and `$ a'''_n $` ... and since these will be
+[quartic](https://en.wikipedia.org/wiki/Quartic_equation)
+(or less) we can find the roots algebraically as well and
+therefore equations for the extrema of `$ x(t) $`, `$ x'(t) $`
+and `$ x''(t) $`, and maybe turn it all inside out to find a
+suitable `$ T $` algebraically rather than iteratively
+(although, frankly, it's pretty quick already).
+
+Trajectories which can't be fit into the constraints will not
+converge, and will raise an error.
+For example, a request for a trajectory ending with
+`$ x_t=0\quad;\quadx'_t=10 $` is impossible because the trajectory
+needs some space to "run up" to speed, but it's constrained that `$ x>0 $`.
+However at the moment there's nothing stopping a trajectory for
+`$ x_t=0\quad;\quadx'_t=-10 $` which would leave no room to decelerate
+and would crash the axis into the home stop.
+Every planned trajectory should also include a stopping phase.
+
+My main focus here is on supporting
+[Tiny Zoo](https://codeberg.org/nickzoic/tiny-zoo/)
+but this work could also be used in 
+[GRBL](https://github.com/grbl/grbl) or 
+[Marlin](https://marlinfw.org/) to calculate better
+`G0` paths allowing for constant speed `G1`/`G2`/`G3`/`G5`
+paths.

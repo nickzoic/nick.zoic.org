@@ -120,30 +120,31 @@ implement this in [Tiny XYZ](https://codeberg.org/nickzoic/tiny-xyz/)!
 
 ## Further work
 
-Once we've got equations for each of the coefficients `$ a_n $`
-we can also work out equations for derivatives `$ a'_n $`, `$ a''_n $`
-and `$ a'''_n $` ... and since these will be
-[quartic](https://en.wikipedia.org/wiki/Quartic_equation)
-(or less) we can find the roots algebraically as well and
-therefore equations for the extrema of `$ x(t) $`, `$ x'(t) $`
-and `$ x''(t) $`, and maybe turn it all inside out to find a
-suitable `$ T $` algebraically rather than iteratively
-(although, frankly, it's pretty quick already).
+* Once we've got equations for each of the coefficients `$ a_n $`
+    we can also work out equations for derivatives `$ a'_n $`, `$ a''_n $`
+    and `$ a'''_n $` ... and since these will be
+    [quartic](https://en.wikipedia.org/wiki/Quartic_equation)
+    (or less) we can find the roots algebraically as well and
+    therefore equations for the extrema of `$ x(t) $`, `$ x'(t) $`
+    and `$ x''(t) $`, and maybe turn it all inside out to find a
+    suitable `$ T $` algebraically rather than iteratively
+    (although, frankly, it's pretty quick already).
 
-Trajectories which can't be fit into the constraints will not
-converge, and will raise an error.
-For example, a request for a trajectory ending with
-`$ x_t=0\quad;\quadx'_t=10 $` is impossible because the trajectory
-needs some space to "run up" to speed, but it's constrained that `$ x>0 $`.
-However at the moment there's nothing stopping a trajectory for
-`$ x_t=0\quad;\quadx'_t=-10 $` which would leave no room to decelerate
-and would crash the axis into the home stop.
-Every planned trajectory should also include a stopping phase.
+* Trajectories which can't be fit into the constraints will not
+    converge, and will raise an error.
+    For example, a trajectory ending with
+    `$ x_t=0 \quad;\quad x'_t=10 $` is impossible to achieve because the trajectory
+    needs some space to "run up" to speed, but `$ x $` can't be less than zero.
+    However at the moment there's nothing stopping a trajectory for
+    `$ x_t=0 \quad;\quad x'_t=-10 $` which would run the axis right up to the
+    home position at speed, leaving no room to decelerate before
+    crashing the axis into the home stop.
+    Every planned trajectory musy also include a plan for a stopping phase.
 
-My main focus here is on supporting
-[Tiny Zoo](https://codeberg.org/nickzoic/tiny-zoo/)
-but this work could also be used in 
-[GRBL](https://github.com/grbl/grbl) or 
-[Marlin](https://marlinfw.org/) to calculate better
-`G0` paths allowing for constant speed `G1`/`G2`/`G3`/`G5`
-paths.
+* My main focus here is on supporting
+    [Tiny Zoo](https://codeberg.org/nickzoic/tiny-zoo/)
+    but this work could also be used in 
+    [GRBL](https://github.com/grbl/grbl) or 
+    [Marlin](https://marlinfw.org/) to calculate better
+    `G0` paths allowing for constant speed `G1`/`G2`/`G3`/`G5`
+    paths.

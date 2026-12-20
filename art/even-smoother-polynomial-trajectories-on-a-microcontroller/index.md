@@ -133,10 +133,10 @@ implement this in [Tiny XYZ](https://codeberg.org/nickzoic/tiny-xyz/)!
 * Trajectories which can't be fit into the constraints will not
     converge, and will raise an error.
     For example, a trajectory ending with
-    `$ x_t=0 \quad;\quad x'_t=10 $` is impossible to achieve because the trajectory
+    `$ x_t=0 $` and `$ x'_t=10 $` is impossible to achieve because the trajectory
     needs some space to "run up" to speed, but `$ x $` can't be less than zero.
     However at the moment there's nothing stopping a trajectory for
-    `$ x_t=0 \quad;\quad x'_t=-10 $` which would run the axis right up to the
+    `$ x_t=0 $` and `$ x'_t=-10 $` which would run the axis right up to the
     home position at speed, leaving no room to decelerate before
     crashing the axis into the home stop.
     Every planned trajectory musy also include a plan for a stopping phase.

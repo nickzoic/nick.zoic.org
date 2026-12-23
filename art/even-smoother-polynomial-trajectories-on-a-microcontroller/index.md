@@ -15,7 +15,7 @@ This article follows on from
 in which we set up six equations and used some matrix math to find
 our six polynomial coefficients:
 
-`$ \begin{bmatrix}0 & 0 & 0 & 0 & 0 & 1 \\ t^5 & t^4 & t^3 & t^2 & t & 1 \\ 0 & 0 & 0 & 0 & 1 & 0 \\ 5 t^4 & 4 t^3 & 3 t^2 & 2 t & 1 & 0 \\ 0 & 0 & 0 & 2 & 0 & 0 \\ 20 t^3 & 12 t^2 & 6 t & 2 & 0 & 0 \end{bmatrix} \begin{bmatrix} a_5 \\ a_4 \\ a_3 \\ a_2 \\ a_1 \\ a_0 \end{bmatrix} = \begin{bmatrix} x_0 \\ x_T \\ x'_0 \\ x'_T \\ x''_0 \\ x''_T \end{bmatrix} $`
+`$ \begin{bmatrix}0 & 0 & 0 & 0 & 0 & 1 \\ t^5 & t^4 & t^3 & t^2 & t & 1 \\ 0 & 0 & 0 & 0 & 1 & 0 \\ 5 t^4 & 4 t^3 & 3 t^2 & 2 t & 1 & 0 \\ 0 & 0 & 0 & 2 & 0 & 0 \\ 20 t^3 & 12 t^2 & 6 t & 2 & 0 & 0 \end{bmatrix} \begin{bmatrix} a_5 \\ a_4 \\ a_3 \\ a_2 \\ a_1 \\ a_0 \end{bmatrix} = \begin{bmatrix} x_0 \\ x_t \\ x'_0 \\ x'_t \\ x''_0 \\ x''_t \end{bmatrix} $`
 
 ## Simplifying the problem
 
@@ -27,7 +27,7 @@ it's easy to see that three of the coefficients come from a single input:
 
 `$ x_0 = a_0 \quad ; \quad x'_0 = a_1 \quad ; \quad x''_0 = 2 a_2 $`
 
-Then we can rewrite our problem as three equations to solve:
+Then we can rewrite the other three equations by substituting these values:
 
 `$ \begin{align}
 x_t   &= a_5 t^5    &+& a_4 t^4    &+& a_3 t^3   &+& a_2 t^2               &+& a_1 t  &+& a_0 \\
@@ -37,8 +37,6 @@ x'_t  &= 5 a_5 t^4  &+& 4 a_4 t^3  &+& 3 a_3 t^2 &+& 2 a_2 t               &+& a
 x''_t &= 20 a_5 t^3 &+& 12 a_4 t^2 &+& 6 a_3 t   &+& 2 a_2 \\
       &= 20 a_5 t^3 &+& 12 a_4 t^2 &+& 6 a_3 t   &+& x''_0
 \end{align} $`
-
-## Inverting 3x3 Matrices
 
 So now we've got three equations and three unknowns left,
 so we can solve for a much smaller matrix:
@@ -51,6 +49,8 @@ on the right hand side, and the 3x3 matrix only depends on `$ t $`:
 
 `$ M(t) = \begin{bmatrix}t^5 & t^4 & t^3 \\ 5 t^4 & 4 t^3 & 3 t^2 \\ 20 t^3 & 12 t^2 & 6 t \end{bmatrix} $`
 
+## Inverting 3x3 Matrices
+
 Once we find `$ M^{-1}(t) $`, we can calculate all our coefficients `$ a_n $`
 efficiently and there's our trajectory planned in just a handful of multiplications:
 
@@ -59,8 +59,7 @@ efficiently and there's our trajectory planned in just a handful of multiplicati
 `$ a_2 = \frac{1}{2} x''_0 \quad ; \quad a_1 = x'_0 \quad ; \quad a_0 = x_0 $`
 
 This is handy because [inverting 3x3 matrices is easy](https://en.wikipedia.org/wiki/Methods_of_matrix_inversion#Inversion_of_3_%C3%97_3_matrices):
-there's an algebraic solution, so we could just write a 
-function `invert_3x3_matrix` and be done with it.
+there's an algebraic solution.
 
 First we need to find the determinant:
 
@@ -79,7 +78,7 @@ some simple algebra:
 ## Further!
 
 But we can go further!  Our matrix `$ M(t) $` is all polynomial terms of `$ t $`, and
-we have an algebraic expression for `$ M^{-1}(t) $` so let's expand the
+we have an expression for each element of `$ M^{-1}(t) $` so let's expand the
 expressions and collect like terms, starting with the determinant:
 
 `$ \begin{align}det(\begin{bmatrix} t^5 & t^4 & t^3 \\ 5 t^4 & 4 t^3 & 3 t^2 \\ 20 t^3 & 12 t^2 & 6 t \end{bmatrix}) &= t^5(4t^3 6t - 3t^2 12t^2) + t^4(3t^2 20t^3 - 5t^4 6t) + t^3(5t^4 12t^2 - 4t^3 20t^3) \\ &= t^5(24t^4 - 36t^4) + t^4(60t^5 - 30t^5) + t^3(60t^6 - 80t^6) \\ &= -12 t^9 + 30t^9 - 20t^9 \\ &= -2t^9 \end{align} $`
@@ -124,7 +123,8 @@ So now we've got an easy way to calculate all our coefficients directly:
 `$ a_2 = \frac{1}{2} x''_0 \quad ; \quad a_1 = x'_0 \quad ; \quad a_0 = x_0 $`
 
 This could then be further expanded out to get individual
-equations for `$ a_n $`, but this'll do for now, it's time to go
+equations for `$ a_n $`, and combine out some of the terms,
+but this'll do for now, it's time to go
 implement this in [Tiny XYZ](https://codeberg.org/nickzoic/tiny-xyz/)!
 
 ## Further work
